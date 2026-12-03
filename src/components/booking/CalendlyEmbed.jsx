@@ -1,53 +1,41 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { config } from "@/content/config";
 
-const WIDGET_SRC = "https://assets.calendly.com/assets/external/widget.js";
-const WIDGET_CSS = "https://assets.calendly.com/assets/external/widget.css";
-
-/** Calendly inline widget: loads Calendly's script once, client side only. */
+/**
+ * Calendly inline embed as a plain iframe (no third-party script to load).
+ * The iframe is rendered client side only, once the page's host name is known.
+ */
 export default function CalendlyEmbed({ lang = "fr" }) {
-  const ref = useRef(null);
   const url = config.booking.calendlyUrl;
+  const [src, setSrc] = useState("");
 
   useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof document === "undefined") return undefined;
-
-    if (!document.querySelector(`link[href="${WIDGET_CSS}"]`)) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = WIDGET_CSS;
-      document.head.appendChild(link);
-    }
-
-    const init = () => {
-      if (window.Calendly && node && !node.querySelector("iframe")) {
-        window.Calendly.initInlineWidget({ url: `${url}?hide_gdpr_banner=1&locale=${lang}`, parentElement: node });
-      }
-    };
-
-    if (window.Calendly) {
-      init();
-    } else {
-      let script = document.querySelector(`script[src="${WIDGET_SRC}"]`);
-      if (!script) {
-        script = document.createElement("script");
-        script.src = WIDGET_SRC;
-        script.async = true;
-        document.body.appendChild(script);
-      }
-      script.addEventListener("load", init);
-      return () => script.removeEventListener("load", init);
-    }
-    return undefined;
+    const params = new URLSearchParams({
+      embed_domain: window.location.hostname,
+      embed_type: "Inline",
+      hide_gdpr_banner: "1",
+    });
+    setSrc(`${url}?${params.toString()}`);
   }, [url, lang]);
 
   return (
     <div>
-      <div ref={ref} className="calendly-inline-widget" style={{ minWidth: 320, height: 700 }} />
-      <noscript>
-        <a href={url} target="_blank" rel="noopener noreferrer">{url}</a>
-      </noscript>
+      {src ? (
+        <iframe
+          title="Calendly"
+          src={src}
+          loading="lazy"
+          className="w-full rounded-[18px] border-0"
+          style={{ minWidth: 320, height: 720 }}
+        />
+      ) : (
+        <div style={{ minWidth: 320, height: 720 }} />
+      )}
+      <p className="mt-3 text-center text-[12px] text-muted-foreground">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+          {url.replace("https://", "")}
+        </a>
+      </p>
     </div>
   );
 }
