@@ -28,11 +28,9 @@ export default function BookingPage({ lang }) {
 
       <section className="bg-background py-12 md:py-16">
         <div className="container-lux">
-          <Reveal>
-            <div className="rounded-[26px] border border-border bg-card p-3 md:p-5">
-              <CalendlyEmbed lang={lang} />
-            </div>
-          </Reveal>
+          <div className="rounded-[26px] border border-border bg-card p-3 md:p-5">
+            <CalendlyEmbed />
+          </div>
         </div>
       </section>
 
