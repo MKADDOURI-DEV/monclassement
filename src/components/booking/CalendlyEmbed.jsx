@@ -1,31 +1,21 @@
 import { config } from "@/content/config";
 
-function embedHost() {
-  try {
-    return new URL(config.brand.siteUrl).hostname;
-  } catch {
-    return "localhost";
-  }
-}
-
 /**
- * Calendly inline embed as a plain iframe, present in the server-rendered HTML:
- * it loads with the page, without any click, script or scroll animation.
+ * Calendly inline embed as a plain iframe on the exact public booking URL,
+ * present in the server-rendered HTML (no click, script or animation needed).
  */
 export default function CalendlyEmbed() {
   const url = config.booking.calendlyUrl;
-  const params = new URLSearchParams({
-    embed_domain: embedHost(),
-    embed_type: "Inline",
-    hide_gdpr_banner: "1",
-  });
 
   return (
     <div>
       <iframe
         title="Calendly"
-        src={`${url}?${params.toString()}`}
-        className="w-full rounded-[18px] border-0"
+        src={url}
+        width="100%"
+        height="760"
+        frameBorder="0"
+        className="w-full rounded-[18px] border-0 bg-white"
         style={{ minWidth: 320, height: 760 }}
       />
       <p className="mt-3 text-center text-[12px] text-muted-foreground">
