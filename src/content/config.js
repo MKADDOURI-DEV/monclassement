@@ -50,6 +50,8 @@ export const config = {
    * server re-checks them on each request, so changing them updates the calendar.
    */
   booking: {
+    /** Public Calendly scheduling page embedded on the booking page. */
+    calendlyUrl: "https://calendly.com/sforhetcasablanca/30min",
     /** Appointment follow-ups use the same official contact.whatsapp number. */
     /** Africa/Casablanca — the only time zone the calendar works in. */
     timezone: "Africa/Casablanca",

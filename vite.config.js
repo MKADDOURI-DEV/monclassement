@@ -34,12 +34,12 @@ const SITE_URL = (
 // Google Maps embed on the contact pages and TanStack's inline hydration data.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "script-src 'self' 'unsafe-inline' https://assets.calendly.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com",
   "font-src 'self' https://fonts.gstatic.com data:",
-  "img-src 'self' data: blob:",
-  "frame-src https://www.google.com https://maps.google.com",
-  "connect-src 'self'",
+  "img-src 'self' data: blob: https://assets.calendly.com https://*.calendly.com",
+  "frame-src https://www.google.com https://maps.google.com https://calendly.com",
+  "connect-src 'self' https://calendly.com https://*.calendly.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
