@@ -66,7 +66,7 @@ export default function AboutPage({ lang }) {
       </section>
 
       <section className="bg-background">
-        <div className="container-lux grid grid-cols-2 divide-x divide-border border-b border-border rtl:divide-x-reverse md:grid-cols-4">
+        <div className="container-lux grid grid-cols-1 divide-y divide-border border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
           {about.numbers.map((item, index) => (
             <Reveal key={item.label} delay={index * 0.06}>
               <div className="px-4 py-10 text-center md:py-14">

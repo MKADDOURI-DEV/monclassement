@@ -5,7 +5,7 @@ export default function Facts({ items }) {
   return (
     <section className="border-b border-border bg-background">
       <div className="container-lux">
-        <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-3">
           {items.map((item, index) => (
             <Reveal key={item.label} delay={index * 0.08} className="bg-background">
               <div className="flex h-full flex-col gap-2 px-4 py-8 sm:px-6 md:py-11">

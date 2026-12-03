@@ -131,10 +131,9 @@ const en = {
       caption: "Audit · Compliance · Training",
     },
     facts: [
-      { value: "", label: "Years of experience" },
-      { value: "", label: "Criteria assessed" },
-      { value: "", label: "Properties supported" },
-      { value: "", label: "Assignments delivered" },
+      { value: "20", label: "Years of experience" },
+      { value: "387", label: "Criteria assessed" },
+      { value: "50", label: "Assignments delivered" },
     ],
     services: {
       eyebrow: "Our services",
@@ -290,10 +289,9 @@ const en = {
     },
     // Editable indicators: leave the value empty until it is confirmed.
     numbers: [
-      { value: "", label: "Years of experience" },
-      { value: "", label: "Criteria assessed" },
-      { value: "", label: "Properties supported" },
-      { value: "", label: "Assignments delivered" },
+      { value: "20", label: "Years of experience" },
+      { value: "387", label: "Criteria assessed" },
+      { value: "50", label: "Assignments delivered" },
     ],
     approach: {
       eyebrow: "Our stance",

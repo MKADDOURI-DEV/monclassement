@@ -131,10 +131,9 @@ const fr = {
       caption: "Audit · Conformité · Formation",
     },
     facts: [
-      { value: "", label: "Années d'expérience" },
-      { value: "", label: "Critères évalués" },
-      { value: "", label: "Établissements accompagnés" },
-      { value: "", label: "Missions réalisées" },
+      { value: "20", label: "Années d'expérience" },
+      { value: "387", label: "Critères évalués" },
+      { value: "50", label: "Missions réalisées" },
     ],
     services: {
       eyebrow: "Nos services",
@@ -290,10 +289,9 @@ const fr = {
     },
     // Indicateurs administrables : laissez la valeur vide tant qu'elle n'est pas confirmée.
     numbers: [
-      { value: "", label: "Années d'expérience" },
-      { value: "", label: "Critères évalués" },
-      { value: "", label: "Établissements accompagnés" },
-      { value: "", label: "Missions réalisées" },
+      { value: "20", label: "Années d'expérience" },
+      { value: "387", label: "Critères évalués" },
+      { value: "50", label: "Missions réalisées" },
     ],
     approach: {
       eyebrow: "Notre posture",
