@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "@/index.css?url";
+import { jsonLd, siteLd } from "@/lib/seo";
 
 const FAVICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123C46'/%3E%3Cpath d='M16 6.4l2.8 6.2 6.8.7-5.1 4.6 1.5 6.7L16 21.2l-6 3.4 1.5-6.7-5.1-4.6 6.8-.7z' fill='%23D9A441'/%3E%3C/svg%3E";
@@ -31,6 +32,7 @@ export const Route = createRootRoute({
       },
     ],
   }),
+  scripts: () => [jsonLd(siteLd())],
   errorComponent: DefaultCatchBoundary,
   notFoundComponent: () => <NotFound />,
   shellComponent: RootDocument,

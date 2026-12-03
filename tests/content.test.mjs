@@ -4,8 +4,9 @@ import { getContent } from "@/content";
 import { LANGS, PAGE_PATHS, SERVICE_SLUGS, hasService, pageUrl, serviceUrl } from "@/lib/i18n";
 
 test("39 public URLs: 7 pages and 6 services in 3 languages, all distinct", () => {
+  // The blog is a French-only section (one URL shared by every language): not counted here.
   const urls = LANGS.flatMap(({ code }) => [
-    ...Object.keys(PAGE_PATHS).map((key) => pageUrl(code, key)),
+    ...Object.keys(PAGE_PATHS).filter((key) => key !== "blog").map((key) => pageUrl(code, key)),
     ...Object.keys(SERVICE_SLUGS.fr).map((slug) => serviceUrl(code, slug)),
   ]);
   assert.equal(new Set(urls).size, 39);

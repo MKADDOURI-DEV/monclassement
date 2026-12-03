@@ -11,6 +11,7 @@ import LegalRefs from "@/components/home/LegalRefs";
 import MethodStrip from "@/components/home/MethodStrip";
 import Benefits from "@/components/home/Benefits";
 import Engagements from "@/components/home/Engagements";
+import ResourcesBand from "@/components/home/ResourcesBand";
 
 export default function HomePage({ lang }) {
   const c = getContent(lang);
@@ -23,6 +24,7 @@ export default function HomePage({ lang }) {
       <ConversionBand c={c} lang={lang} />
       <Expertise c={c} lang={lang} />
       <LoiBand c={c} lang={lang} />
+      {lang === "fr" ? <ResourcesBand /> : null}
       <LegalRefs c={c} />
       <MethodStrip c={c} />
       <Benefits c={c} />

@@ -16,6 +16,8 @@ export const PAGE_PATHS = {
   methodologie: { fr: "/methodologie", en: "/en/methodology", ar: "/ar/manhajiyya" },
   contact: { fr: "/contact", en: "/en/contact", ar: "/ar/ittisal" },
   booking: { fr: "/rendez-vous", en: "/en/booking", ar: "/ar/mawid" },
+  // French-only editorial section: other languages point to the same URL.
+  blog: { fr: "/blog", en: "/blog", ar: "/blog" },
 };
 
 /** Service slugs are translated too: content keys stay stable. */

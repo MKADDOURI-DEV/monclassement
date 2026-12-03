@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { config } from "@/content/config";
 import { LANGS, pageUrl, serviceUrl } from "@/lib/i18n";
+import { ARTICLES, GUIDES, PUBLISHED } from "@/content/blog";
 
 const PAGE_KEYS = ["home", "about", "services", "loi", "methodologie", "contact", "booking"];
 const SERVICE_KEYS = [
@@ -22,9 +23,17 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...SERVICE_KEYS.map((slug) => serviceUrl(code, slug)),
         ]);
 
-        const urls = [...new Set(paths)].map(
-          (path) => `  <url><loc>${base}${path === "/" ? "/" : path}</loc></url>`
-        );
+        // French editorial pages (guides, blog index, articles) have no EN/AR version.
+        const editorial = [
+          "/blog",
+          ...GUIDES.map((guide) => guide.path),
+          ...ARTICLES.map((article) => `/blog/${article.slug}`),
+        ];
+
+        const urls = [...new Set([...paths, ...editorial])].map((path) => {
+          const dated = editorial.includes(path) ? `<lastmod>${PUBLISHED}</lastmod>` : "";
+          return `  <url><loc>${base}${path === "/" ? "/" : path}</loc>${dated}</url>`;
+        });
 
         const xml = [
           '<?xml version="1.0" encoding="UTF-8"?>',

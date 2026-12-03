@@ -10,6 +10,7 @@ const fr = {
     { key: "services", label: "Nos services" },
     { key: "loi", label: "Loi 80-14" },
     { key: "methodologie", label: "Méthodologie" },
+    { key: "blog", label: "Blog" },
     { key: "contact", label: "Contact" },
   ],
 
@@ -52,9 +53,9 @@ const fr = {
 
   seo: {
     home: {
-      title: "Audit et conseil en qualité hôtelière au Maroc",
+      title: "Classement Hôtelier Maroc | Loi 80-14 & Audit Hôtelier",
       description:
-        "Cabinet de conseil en qualité hôtelière au Maroc : visite mystère, rapport de conformité, plan d'action, formation et accompagnement des hôtels dans le cadre de la loi 80-14.",
+        "Expertise en classement hôtelier au Maroc : accompagnement Loi 80-14, audit qualité, visite mystère, conformité réglementaire et formation professionnelle.",
     },
     about: {
       title: "À propos du cabinet",
@@ -67,7 +68,7 @@ const fr = {
         "Quatre piliers pour élever le niveau de qualité d'un hôtel : audit mystère, audit qualité, formation professionnelle, prévention des risques et plan correctif.",
     },
     loi: {
-      title: "Loi 80-14 : conformité et classification hôtelière",
+      title: "Loi 80-14 Maroc : conformité et classement des établissements touristiques",
       description:
         "Comprendre la loi 80-14 relative aux établissements touristiques au Maroc : cadre réglementaire, classification, critères obligatoires, visites mystère et évaluation de la conformité.",
     },
@@ -93,7 +94,7 @@ const fr = {
           "Visite mystère en hôtel : évaluation de l'expérience client de la réservation au départ, par un client formé et anonyme, avec rapport détaillé et recommandations.",
       },
       "rapport-conformite": {
-        title: "Rapport de conformité hôtelière",
+        title: "Audit hôtelier et rapport de conformité au Maroc",
         description:
           "Rapport de conformité et d'audit hôtelier : évaluation des critères de classification, identification des non-conformités et recommandations prioritaires.",
       },
@@ -108,7 +109,7 @@ const fr = {
           "Évaluation des compétences, développement des équipes par service et standards professionnels pour un niveau de service constant.",
       },
       "accompagnement": {
-        title: "Accompagnement hôtelier et conseil en qualité",
+        title: "Accompagnement au classement hôtelier et conseil qualité",
         description:
           "Accompagnement hôtelier continu : diagnostic, conseil en qualité, optimisation opérationnelle et management de l'hospitalité.",
       },

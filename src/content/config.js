@@ -14,7 +14,7 @@ export const config = {
     // sitemap.xml and robots.txt. It is set at build time from the VITE_SITE_URL
     // environment variable (see vite.config.js and .env.example): the final
     // domain once confirmed, otherwise the Vercel production URL of the project.
-    siteUrl: import.meta.env.VITE_SITE_URL || "http://localhost:3000",
+    siteUrl: import.meta.env.VITE_SITE_URL || "https://monclassement.vercel.app",
     // Social sharing picture (Open Graph / Twitter), served from public/images.
     shareImage: "/images/hero.jpg",
   },

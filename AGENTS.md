@@ -11,3 +11,8 @@ Read `README.md` first. Project rules that must hold after any change:
 - **Images** live in `public/images/` and are referenced from `src/content/images.js`.
 - **Deployment** targets Vercel through the Nitro Vite plugin (`vite.config.js`). Security headers are set there (`routeRules`).
 - Before committing: `npm test`, `npm run lint`, `npm run build`.
+
+## SEO éditorial (FR uniquement)
+- Contenu dans `src/content/blog.js` (2 guides + 10 articles), rendu par `src/components/content/ContentPage.jsx`, routes `/blog`, `/blog/$slug`, `/classement-hotelier-maroc`, `/audit-hotelier-maroc`.
+- Les affirmations juridiques se limitent aux textes officiels listés dans `SOURCES` (dahir 1-15-108, décret 2-23-441, arrêtés 986-24 / 987-24 / 835-24, décret 2-22-867). Ne jamais ajouter de critère, seuil ou délai non vérifié au Bulletin officiel.
+- JSON-LD (Organization, WebSite, BreadcrumbList, Article, Service, FAQPage) via `src/lib/seo.js`. Le sitemap inclut les pages éditoriales.
