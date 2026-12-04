@@ -21,9 +21,9 @@ export const config = {
   contact: {
     // Adresse e-mail officielle du cabinet.
     email: "contact@monclassement.ma",
-    // Téléphone et WhatsApp officiels. Un champ vide n'est jamais affiché sur le site.
-    phone: "+212 689 800 017",
-    phoneHref: "+212689800017",
+    // Téléphone fixe (affichage et appel) distinct du numéro WhatsApp. Un champ vide n'est jamais affiché sur le site.
+    phone: "05 22 23 65 86",
+    phoneHref: "+212522236586",
     whatsapp: "212689800017",
     whatsappMessage: {
       fr: "Bonjour, je souhaite un accompagnement qualité pour mon hôtel.",

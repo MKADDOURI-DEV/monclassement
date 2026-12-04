@@ -5,7 +5,7 @@ import PageHero from "@/components/site/PageHero";
 import SectionHeading from "@/components/site/SectionHeading";
 import Reveal from "@/components/site/Reveal";
 import CtaBand from "@/components/site/CtaBand";
-import { Check, ExternalLink, ShieldAlert, Star } from "lucide-react";
+import { Check, ShieldAlert, Star } from "lucide-react";
 
 export default function LoiPage({ lang }) {
   const c = getContent(lang);
@@ -151,17 +151,8 @@ export default function LoiPage({ lang }) {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 ">
             <p className="text-[12px] text-muted-foreground">{page.refs.ministry}</p>
-            <a
-              href="https://www.tourisme.gov.ma/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-ui text-[9.5px] font-semibold uppercase tracking-[0.22em] text-foreground transition-colors hover:text-primary"
-            >
-              {page.refs.linkLabel}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
         </div>
       </section>
